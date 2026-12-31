@@ -5,11 +5,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface RoomListingRepository extends JpaRepository<RoomListing, String> {
+public interface RoomListingRepository extends JpaRepository<RoomListing, String>, JpaSpecificationExecutor<RoomListing> {
 
     // Fetch all listings posted by a specific user
     List<RoomListing> findByOwnerIdOrderByCreatedAtDesc(String ownerId);
@@ -20,7 +23,7 @@ public interface RoomListingRepository extends JpaRepository<RoomListing, String
     // Count active listings per city
     long countByCityIgnoreCaseAndAvailableTrue(String city);
 
-    Optional<RoomListing> findByIdWithDetails(String id);
+    @Query("SELECT r FROM RoomListing r JOIN FETCH r.owner WHERE r.id = :id")
+    Optional<RoomListing> findByIdWithDetails(@Param("id") String id);
 
-    Page<RoomListing> findAll(Specification<RoomListing> spec, Pageable pageable);
 }

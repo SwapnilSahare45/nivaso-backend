@@ -10,7 +10,7 @@ public class Health {
 
     @GetMapping
     public String health() {
-        return "What are you doing mother fucker!";
+        return "working................";
     }
 
 }
